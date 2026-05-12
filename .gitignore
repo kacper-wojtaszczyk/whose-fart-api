@@ -1,0 +1,35 @@
+# Climacterium convention: per-repo learning notes
+*.local.md
+
+# Secrets and local config
+.env
+
+# uv virtualenv
+.venv/
+
+# Python bytecode
+__pycache__/
+*.py[co]
+
+# Build artifacts (uv_build / hatchling wheel + sdist output)
+build/
+dist/
+*.egg-info/
+
+# Tooling caches
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Editors
+/.idea/
+.vscode/
+
+# OS
+.DS_Store

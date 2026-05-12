@@ -1,0 +1,66 @@
+[project]
+name = "whose-fart"
+version = "0.1.0"
+description = "Whose Fart Is It Anyway — Lagrangian particle dispersion API"
+readme = "README.md"
+authors = [
+    { name = "Kacper Wojtaszczyk", email = "kacper.wojtaszczyk95@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi>=0.136.1",
+    "pydantic>=2.13.4",
+    "pydantic-settings>=2.14.0",
+    "structlog>=25.5.0",
+    "uvicorn[standard]>=0.46.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.11,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.28.1",
+    "mypy>=2.0.0",
+    "pytest>=9.0.3",
+    "pytest-asyncio>=1.3.0",
+    "ruff>=0.15.12",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "B",     # bugbear
+    "UP",    # pyupgrade
+    "RUF",   # ruff-specific
+    "ASYNC", # async-related
+    "SIM",   # simplify
+    "ANN",   # annotations
+]
+ignore = [
+    "ANN401", # allow `Any` in return types where it's deliberate
+]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+disallow_any_unimported = true
+files = ["src", "tests"]
